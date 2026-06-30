@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #fff; color: #54526e; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+</style>
+</helmet>
+
+<div style="background:#fff; overflow-x:hidden;">
+
+  <!-- ============ NAV ============ -->
+  <nav style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid #E8E7EF;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:74px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <img src="logo-fisify-horizontal.png" alt="Fisify" style="height:26px;"/>
+        <span style="width:1px; height:26px; background:#dcdbe7;"></span>
+        <span style="font:600 13px/1 'Outfit'; letter-spacing:.12em; text-transform:uppercase; color:#8e8ca6;">Caso de éxito · <b style="color:#3F3C63; font-weight:600;">Hoteles Meliá</b></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <a href="#reto" style="font:500 15px/1 'Outfit'; color:#54526e;">El reto</a>
+        <a href="#resultados" style="font:500 15px/1 'Outfit'; color:#54526e;">Resultados</a>
+        <a href="#contacto" style="display:inline-flex; align-items:center; font:600 16px/1 'Outfit'; padding:13px 24px; border-radius:999px; background:#3F3C63; color:#fff; box-shadow:0 10px 24px rgba(63,60,99,.22);">Solicitar demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section style="padding:64px 0 0; background:radial-gradient(1100px 520px at 80% -8%, #F1F0F8 0%, rgba(241,240,248,0) 62%);">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="display:flex; align-items:center; gap:14px; margin-bottom:26px;">
+        <img src="logo-fisify-horizontal.png" alt="Fisify" style="height:24px;"/>
+        <span style="font-size:18px; color:#8e8ca6; font-weight:300;">×</span>
+        <img src="melia-logo.png" alt="Hoteles Meliá" style="height:30px; width:auto;"/>
+      </div>
+      <div data-rv style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#3F3C63;">
+        <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; border:1px solid #C7E486; display:inline-block;"></span>
+        Caso de éxito · Bienestar corporativo
+      </div>
+      <h1 data-rv style="font:700 clamp(38px,5.4vw,72px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#3F3C63; margin:20px 0 0; max-width:17ch;">Cuidar a quien hace que los hoteles <span style="font-style:italic; font-weight:400;">funcionen cada día</span></h1>
+      <p data-rv style="font:300 clamp(18px,1.5vw,22px)/1.55 'Outfit'; color:#54526e; max-width:60ch; margin-top:24px;">Hoteles Meliá llevó la fisioterapia de Fisify a su plantilla, con fisioterapeuta presencial y la app en el móvil. Este es el resultado, contado por quienes lo viven cada día.</p>
+      <div data-rv style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px;">
+        <a href="#video" style="display:inline-flex; align-items:center; gap:10px; font:600 16px/1 'Outfit'; padding:14px 26px; border-radius:999px; background:#EDFFBA; color:#3F3C63;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#3F3C63"><path d="M8 5v14l11-7z"></path></svg>
+          Ver el vídeo
+        </a>
+        <a href="#resultados" style="display:inline-flex; align-items:center; font:600 16px/1 'Outfit'; padding:14px 26px; border-radius:999px; background:#fff; color:#3F3C63; border:1px solid #dcdbe7;">Ver los resultados</a>
+      </div>
+
+      <!-- VIDEO — protagonista -->
+      <div data-rv id="video" style="margin-top:54px;">
+        <div id="meliaVideo" data-yt="{{ videoId }}" role="button" tabindex="0" style="position:relative; width:100%; aspect-ratio:16/9; border-radius:26px; overflow:hidden; background:#1b1a2e; box-shadow:0 40px 90px rgba(43,41,69,.32), 0 0 0 1px rgba(63,60,99,.06); cursor:pointer;">
+          <img id="meliaPoster" src="https://img.youtube.com/vi/Sm1qWLdaQJU/maxresdefault.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"/>
+          <div style="position:absolute; inset:0; z-index:2; background:linear-gradient(180deg, rgba(20,19,34,.10) 0%, rgba(20,19,34,.55) 100%);"></div>
+          <div id="meliaPlay" style="position:absolute; inset:0; margin:auto; width:92px; height:92px; border-radius:50%; background:rgba(255,255,255,.95); display:flex; align-items:center; justify-content:center; z-index:3; box-shadow:0 16px 40px rgba(0,0,0,.3);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#3F3C63" style="margin-left:5px;"><path d="M8 5v14l11-7z"></path></svg>
+          </div>
+          <div style="position:absolute; left:28px; bottom:24px; z-index:3; color:#fff;">
+            <div style="font:700 clamp(18px,2vw,26px)/1.1 'Philosopher';">El caso Meliá × Fisify, en vídeo</div>
+            <div style="font:400 14px/1.4 'Outfit'; color:rgba(255,255,255,.8); margin-top:4px;">El equipo de Meliá y su fisioterapeuta, en primera persona · 3 min</div>
+          </div>
+        </div>
+        <p style="font:400 14px/1.5 'Outfit'; color:#8e8ca6; text-align:center; margin-top:16px;">Testimonios reales del equipo de Hoteles Meliá y de Alex, su fisioterapeuta.</p>
+      </div>
+
+      <!-- KPI strip -->
+      <div data-rv style="display:grid; grid-template-columns:repeat(2,1fr); gap:0; margin:56px auto 0; max-width:760px; border:1px solid #E8E7EF; border-radius:26px; overflow:hidden; background:#fff;">
+        <div style="padding:32px 28px; border-right:1px solid #E8E7EF;">
+          <div style="font:700 clamp(34px,3.4vw,48px)/1 'Philosopher'; color:#3F3C63; letter-spacing:-.01em;"><span data-count="3104" data-dec="0">3.104</span></div>
+          <div style="font:400 15px/1.4 'Outfit'; color:#54526e; margin-top:10px;">Sesiones de ejercicio realizadas</div>
+          <div style="display:flex; align-items:center; gap:7px; font:600 12px/1 'Outfit'; letter-spacing:.1em; text-transform:uppercase; color:#8e8ca6; margin-top:8px;"><span style="width:7px; height:7px; border-radius:50%; background:#C7E486;"></span>Uso</div>
+        </div>
+        <div style="padding:32px 28px;">
+          <div style="font:700 clamp(34px,3.4vw,48px)/1 'Philosopher'; color:#3F3C63; letter-spacing:-.01em;"><span data-count="9" data-dec="1">9,0</span><span style="font-size:.5em; color:#8e8ca6; font-weight:400;">/10</span></div>
+          <div style="font:400 15px/1.4 'Outfit'; color:#54526e; margin-top:10px;">Satisfacción media de empleados</div>
+          <div style="display:flex; align-items:center; gap:7px; font:600 12px/1 'Outfit'; letter-spacing:.1em; text-transform:uppercase; color:#8e8ca6; margin-top:8px;"><span style="width:7px; height:7px; border-radius:50%; background:#C7E486;"></span>Satisfacción</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EL RETO ============ -->
+  <section id="reto" style="padding:110px 0 90px;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div style="display:grid; grid-template-columns:1.15fr .85fr; gap:72px; align-items:center;">
+        <div data-rv>
+          <div style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#3F3C63;">
+            <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; border:1px solid #C7E486; display:inline-block;"></span>
+            El reto
+          </div>
+          <h2 style="font:700 clamp(30px,3.4vw,46px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#3F3C63; margin:20px 0 0; max-width:18ch;">Trabajos exigentes, cuerpos que <span style="font-style:italic; font-weight:400;">aguantan todo un hotel</span></h2>
+          <p style="font:400 20px/1.6 'Outfit'; color:#54526e; margin-top:24px; max-width:52ch;">Limpieza, cocina, sala o recepción son largas jornadas de pie, cargas y posturas mantenidas. Las molestias musculoesqueléticas son la primera causa de baja en el sector: al empezar, cerca de un <b style="color:#3F3C63; font-weight:600;">40% de la plantilla</b> refería dolor o molestias en alguna zona.</p>
+          <div style="margin-top:28px; display:flex; align-items:flex-start; gap:14px; padding:20px 22px; background:#F7F7FB; border:1px solid #E8E7EF; border-radius:18px;">
+            <span style="flex:none; font:600 12px/1 'Outfit'; letter-spacing:.08em; text-transform:uppercase; color:#3F3C63; background:#EDFFBA; border:1px solid #C7E486; padding:6px 11px; border-radius:999px;">El objetivo</span>
+            <p style="font:400 15.5px/1.55 'Outfit'; color:#54526e;">Algo más que una sesión puntual de fisio: una solución <b style="color:#3F3C63; font-weight:600;">continua, accesible para cada turno y medible</b>, que llegara por igual a toda la plantilla.</p>
+          </div>
+        </div>
+        <div data-rv style="position:relative;">
+          <div style="position:relative; aspect-ratio:4/5; border-radius:26px; overflow:hidden; box-shadow:0 30px 70px rgba(43,41,69,.18); background:#2f2d49;">
+            <img src="melia-equipo.png" alt="Equipo de Hoteles Meliá en una sesión de estiramientos" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center;"/>
+            <div style="position:absolute; inset:0; z-index:2; background:linear-gradient(180deg, rgba(31,30,52,0) 42%, rgba(31,30,52,.72) 100%);"></div>
+            <div style="position:absolute; left:26px; bottom:24px; z-index:3; color:#fff;">
+              <div style="font:700 22px/1.1 'Philosopher';">Hoteles Meliá</div>
+              <div style="font:400 14px/1.4 'Outfit'; color:rgba(255,255,255,.8); margin-top:3px;">Programa de bienestar físico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LA SOLUCIÓN ============ -->
+  <section id="solucion" style="padding:96px 0; background:#F7F7FB; border-top:1px solid #E8E7EF; border-bottom:1px solid #E8E7EF;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="text-align:center; max-width:46ch; margin:0 auto 18px;">
+        <div style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#3F3C63;">
+          <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; border:1px solid #C7E486; display:inline-block;"></span>
+          La solución
+        </div>
+        <h2 style="font:700 clamp(30px,3.6vw,48px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#3F3C63; margin-top:18px;">Un fisioterapeuta para toda la plantilla, <span style="font-style:italic; font-weight:400;">dentro y fuera del hotel</span></h2>
+        <p style="font:400 19px/1.6 'Outfit'; color:#54526e; margin-top:18px;">Desplegamos Fisify como beneficio de bienestar para cada empleado: un plan personalizado en el móvil, respaldado por Alex, su fisioterapeuta asignado.</p>
+      </div>
+
+      <div data-rv style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:50px;">
+        <div style="background:#fff; border:1px solid #E8E7EF; border-radius:26px; padding:34px; box-shadow:0 18px 44px rgba(43,41,69,.05);">
+          <div style="width:46px; height:46px; border-radius:14px; background:#EDFFBA; border:1px solid #C7E486; display:flex; align-items:center; justify-content:center; margin-bottom:22px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F3C63" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3 style="font:700 23px/1.2 'Philosopher'; color:#3F3C63;">Onboarding personalizado</h3>
+          <p style="font:400 15.5px/1.6 'Outfit'; color:#54526e; margin-top:10px;">Cada empleado hace un test inicial y recibe un plan adaptado a su cuerpo, su dolor y su puesto. Ejercicios guiados de 3 a 10 minutos, listos para cualquier turno.</p>
+        </div>
+        <div style="background:#fff; border:1px solid #E8E7EF; border-radius:26px; padding:34px; box-shadow:0 18px 44px rgba(43,41,69,.05);">
+          <div style="width:46px; height:46px; border-radius:14px; background:#EDFFBA; border:1px solid #C7E486; display:flex; align-items:center; justify-content:center; margin-bottom:22px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F3C63" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 style="font:700 23px/1.2 'Philosopher'; color:#3F3C63;">Fisio presencial + 24/7</h3>
+          <p style="font:400 15.5px/1.6 'Outfit'; color:#54526e; margin-top:10px;">Alex pasa consulta en el propio hotel y atiende también por videollamada, teléfono y chat. Cualquier molestia tiene respuesta de un fisio real, al momento.</p>
+        </div>
+        <div style="background:#fff; border:1px solid #E8E7EF; border-radius:26px; padding:34px; box-shadow:0 18px 44px rgba(43,41,69,.05);">
+          <div style="width:46px; height:46px; border-radius:14px; background:#EDFFBA; border:1px solid #C7E486; display:flex; align-items:center; justify-content:center; margin-bottom:22px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F3C63" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg>
+          </div>
+          <h3 style="font:700 23px/1.2 'Philosopher'; color:#3F3C63;">Datos para bienestar y RRHH</h3>
+          <p style="font:400 15.5px/1.6 'Outfit'; color:#54526e; margin-top:10px;">Un panel anónimo y agregado muestra adopción, estado de dolor y actividad de la plantilla. El equipo de bienestar ve, por primera vez, dónde actuar.</p>
+        </div>
+      </div>
+
+      <!-- fisio strip -->
+      <div data-rv style="display:flex; align-items:center; gap:20px; background:#fff; border:1px solid #E8E7EF; border-radius:22px; padding:18px 26px; box-shadow:0 18px 44px rgba(43,41,69,.05); max-width:560px; margin:30px auto 0;">
+        <img src="alex-fisio.png" alt="Alex, fisioterapeuta" style="width:58px; height:58px; border-radius:50%; object-fit:cover; object-position:center top; flex:none;"/>
+        <div>
+          <div style="font:600 12px/1 'Outfit'; letter-spacing:.1em; text-transform:uppercase; color:#8e8ca6; margin-bottom:6px;">Fisioterapeuta asignado</div>
+          <div style="font:700 20px/1.1 'Philosopher'; color:#3F3C63;">Alex · presencial cada semana</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAMIFICACIÓN / ADHERENCIA ============ -->
+  <section style="padding:104px 0;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="text-align:center; max-width:48ch; margin:0 auto;">
+        <div style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#3F3C63;">
+          <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; border:1px solid #C7E486; display:inline-block;"></span>
+          Adherencia
+        </div>
+        <h2 style="font:700 clamp(30px,3.6vw,48px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#3F3C63; margin-top:18px;">Mantener el hábito, <span style="font-style:italic; font-weight:400;">mes a mes</span></h2>
+        <p style="font:400 19px/1.6 'Outfit'; color:#54526e; margin-top:18px;">Cuidarse solo funciona si se sostiene. Por eso Fisify combina juego y aprendizaje para que la plantilla siga entrenando mucho después del primer día.</p>
+      </div>
+      <div data-rv style="display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:50px;">
+        <div style="display:flex; gap:22px; align-items:flex-start; background:#fff; border:1px solid #E8E7EF; border-radius:26px; padding:34px; box-shadow:0 18px 44px rgba(43,41,69,.05);">
+          <div style="flex:none; width:52px; height:52px; border-radius:16px; background:#EDFFBA; border:1px solid #C7E486; display:flex; align-items:center; justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F3C63" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <div>
+            <h3 style="font:700 23px/1.2 'Philosopher'; color:#3F3C63;">Sorteos mensuales</h3>
+            <p style="font:400 15.5px/1.6 'Outfit'; color:#54526e; margin-top:10px;">Cada mes sorteamos premios entre quienes entrenan con constancia. Un incentivo divertido que dispara la adherencia y convierte el cuidado en un hábito compartido por todo el equipo.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:22px; align-items:flex-start; background:#fff; border:1px solid #E8E7EF; border-radius:26px; padding:34px; box-shadow:0 18px 44px rgba(43,41,69,.05);">
+          <div style="flex:none; width:52px; height:52px; border-radius:16px; background:#EDFFBA; border:1px solid #C7E486; display:flex; align-items:center; justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F3C63" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <h3 style="font:700 23px/1.2 'Philosopher'; color:#3F3C63;">Píldoras de educación en salud</h3>
+            <p style="font:400 15.5px/1.6 'Outfit'; color:#54526e; margin-top:10px;">Contenido breve sobre salud general (postura, descanso, ergonomía o nutrición) que llega a la app de forma regular. Cuidarse es también entender el porqué.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOS RESULTADOS ============ -->
+  <section id="resultados" style="padding:104px 0 90px;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="text-align:center; max-width:40ch; margin:0 auto;">
+        <div style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#3F3C63;">
+          <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; border:1px solid #C7E486; display:inline-block;"></span>
+          Los resultados
+        </div>
+        <h2 style="font:700 clamp(30px,3.6vw,48px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#3F3C63; margin-top:18px;">Cuando el cuidado es fácil, <span style="font-style:italic; font-weight:400;">la gente lo usa</span></h2>
+        <p style="font:400 19px/1.6 'Outfit'; color:#54526e; margin-top:18px;">La plantilla adoptó Fisify y la usa de forma sostenida. La satisfacción habla por sí sola.</p>
+      </div>
+
+      <div data-rv style="display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin:50px auto 0; max-width:760px;">
+        <div style="background:#F7F7FB; border:1px solid #E8E7EF; border-radius:22px; padding:30px;">
+          <div style="font:700 clamp(40px,4vw,52px)/1 'Philosopher'; letter-spacing:-.02em; color:#3F3C63;"><span data-count="140" data-dec="0">140</span></div>
+          <div style="font:500 14px/1.4 'Outfit'; color:#54526e; margin-top:12px;">sesiones con fisioterapeuta</div>
+          <div style="font:400 13px/1.4 'Outfit'; color:#8e8ca6; margin-top:2px;">125 presenciales</div>
+        </div>
+        <div style="background:#F7F7FB; border:1px solid #E8E7EF; border-radius:22px; padding:30px;">
+          <div style="font:700 clamp(40px,4vw,52px)/1 'Philosopher'; letter-spacing:-.02em; color:#3F3C63;"><span data-count="9" data-dec="1">9,0</span><span style="font-size:.42em; color:#8e8ca6; font-weight:400;">/10</span></div>
+          <div style="font:500 14px/1.4 'Outfit'; color:#54526e; margin-top:12px;">satisfacción general</div>
+          <div style="font:400 13px/1.4 'Outfit'; color:#8e8ca6; margin-top:2px;">sobre 82 valoraciones</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANÁLISIS DEL DOLOR (dark) ============ -->
+  <sc-if value="{{ showPainAnalysis }}" hint-placeholder-val="{{ true }}">
+  <section style="position:relative; overflow:hidden; background:linear-gradient(160deg,#3a3856,#26243c);">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px; position:relative; z-index:2;">
+      <div style="padding:96px 0 100px;">
+        <div data-rv style="text-align:center; max-width:42ch; margin:0 auto;">
+          <div style="display:inline-flex; align-items:center; gap:12px; font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.9);">
+            <span style="width:24px; height:8px; border-radius:999px; background:#EDFFBA; display:inline-block;"></span>
+            Análisis del dolor
+          </div>
+          <h2 style="font:700 clamp(30px,4vw,52px)/1.08 'Philosopher'; letter-spacing:-.01em; color:#fff; margin:18px auto 0; max-width:20ch;">Dónde le duele <span style="font-style:italic; font-weight:400;">a la plantilla</span></h2>
+          <p style="font:400 18px/1.6 'Outfit'; color:rgba(255,255,255,.82); margin-top:18px;">Los datos del panel revelan los patrones de dolor de la plantilla y orientan cada plan de tratamiento.</p>
+        </div>
+
+        <div data-rv style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:980px; margin:46px auto 0;">
+          <!-- Patologías -->
+          <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.26); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-radius:22px; padding:32px;">
+            <div style="font:600 12px/1 'Outfit'; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.62);">Patologías más frecuentes</div>
+            <div style="margin:6px 0 24px;"></div>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <sc-for list="{{ patologias }}" as="p" hint-placeholder-count="6">
+                <div>
+                  <div style="margin-bottom:8px;"><span style="font:400 15px/1.3 'Outfit'; color:rgba(255,255,255,.9);">{{ p.name }}</span></div>
+                  <div style="height:6px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden;"><div data-bar="{{ p.pct }}" style="height:100%; width:0; border-radius:999px; background:#EDFFBA; transition:width 1000ms cubic-bezier(0.22,1,0.36,1);"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <!-- Zonas -->
+          <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.26); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-radius:22px; padding:32px;">
+            <div style="font:600 12px/1 'Outfit'; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.62);">Dolor por zona</div>
+            <div style="margin:6px 0 24px;"></div>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <sc-for list="{{ zonas }}" as="z" hint-placeholder-count="6">
+                <div>
+                  <div style="margin-bottom:8px;"><span style="font:400 15px/1.3 'Outfit'; color:rgba(255,255,255,.9);">{{ z.name }}</span></div>
+                  <div style="height:6px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden;"><div data-bar="{{ z.pct }}" style="height:100%; width:0; border-radius:999px; background:#EDFFBA; transition:width 1000ms cubic-bezier(0.22,1,0.36,1);"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ============ TESTIMONIO ============ -->
+  <section style="padding:104px 0;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="max-width:860px; margin:0 auto; text-align:center;">
+        <div style="font:700 64px/.6 'Philosopher'; color:#C7E486; height:34px;">“</div>
+        <p style="font:400 clamp(24px,2.6vw,32px)/1.4 'Philosopher'; color:#3F3C63; margin:0;">Tener a un fisioterapeuta en el hotel y la app en el móvil ha cambiado la forma en que el equipo cuida su cuerpo. <span style="background:#EDFFBA; color:#3F3C63; padding:.02em .18em; border-radius:4px;">La gente lo nota, y lo usa.</span></p>
+        <div style="display:inline-flex; gap:14px; align-items:center; margin-top:34px;">
+          <span style="width:48px; height:48px; border-radius:50%; background:#F1F0F8; border:1px solid #dcdbe7; display:grid; place-items:center; font:700 18px/1 'Philosopher'; color:#3F3C63;">M</span>
+          <div style="text-align:left;">
+            <div style="font:600 15px/1.2 'Outfit'; color:#3F3C63;">Equipo de Bienestar</div>
+            <div style="font:400 13px/1.3 'Outfit'; color:#8e8ca6; margin-top:2px;">Hoteles Meliá</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section id="contacto" style="padding:30px 0 96px;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div data-rv style="position:relative; overflow:hidden; background:#3F3C63; border-radius:32px; padding:72px 56px; color:#fff; text-align:center;">
+        <span style="position:absolute; right:-30px; bottom:-120px; font:700 340px/.7 'Philosopher'; color:rgba(255,255,255,.05); pointer-events:none;">+</span>
+        <span style="position:absolute; width:520px; height:520px; left:50%; top:-220px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle, rgba(237,255,186,.2), transparent 64%); pointer-events:none;"></span>
+        <div style="position:relative; z-index:2; max-width:36ch; margin:0 auto;">
+          <div style="font:600 13px/1 'Outfit'; letter-spacing:.16em; text-transform:uppercase; color:#EDFFBA;">Bienestar corporativo</div>
+          <h2 style="font:700 clamp(30px,3.4vw,44px)/1.1 'Philosopher'; color:#fff; margin-top:16px;">¿Quieres este resultado <span style="font-style:italic; font-weight:400;">en tu equipo?</span></h2>
+          <p style="font:400 18px/1.6 'Outfit'; color:rgba(255,255,255,.82); margin:18px auto 0;">Te enseñamos cómo Fisify se integra en la operativa de tu empresa y qué impacto puede tener en el bienestar de tu plantilla.</p>
+        </div>
+        <div style="position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; justify-content:center;">
+          <a href="https://fisify.com/empresas" style="display:inline-flex; align-items:center; font:600 16px/1 'Outfit'; padding:14px 26px; border-radius:999px; background:#EDFFBA; color:#3F3C63;">Habla con nuestro equipo</a>
+          <a href="https://fisify.com/empresas" style="display:inline-flex; align-items:center; font:600 16px/1 'Outfit'; padding:14px 26px; border-radius:999px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35);">Conocer Fisify para empresas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="border-top:1px solid #E8E7EF; padding:46px 0;">
+    <div style="width:100%; max-width:1200px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <img src="logo-fisify-horizontal.png" alt="Fisify" style="height:24px;"/>
+        <span style="color:#8e8ca6;">×</span>
+        <img src="melia-logo.png" alt="Hoteles Meliá" style="height:24px; width:auto;"/>
+      </div>
+      <div style="font:400 13px/1.5 'Outfit'; color:#8e8ca6;">Fisify es la tecnología de fisioterapia digital del programa de bienestar de Hoteles Meliá.</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 2400}, &quot;videoId&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Sm1qWLdaQJU&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;showPainAnalysis&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const maxP = 10;
+    const patologias = [
+      ['Cervicobraquialgia', 10], ['Contractura del trapecio', 6], ['Hernia de disco lumbar', 5],
+      ['Dorsalgia mecánica', 4], ['Hipercifosis dorsal', 4], ['Lumbalgia', 3],
+    ].map(([name, n]) => ({ name, n, pct: Math.round((n / maxP) * 100) }));
+    const maxZ = 40;
+    const zonas = [
+      ['Cervical', 40], ['Lumbar', 28], ['Dorsal', 16], ['Hombro', 10], ['Rodilla', 6], ['Tobillo', 5],
+    ].map(([name, n]) => ({ name, n, pct: Math.round((n / maxZ) * 100) }));
+
+    return {
+      videoId: this.props.videoId ?? 'Sm1qWLdaQJU',
+      showPainAnalysis: this.props.showPainAnalysis ?? true,
+      patologias, zonas,
+    };
+  }
+
+  componentDidMount() {
+    const root = document;
+
+    const countUp = (el) => {
+      const target = parseFloat(el.getAttribute('data-count'));
+      const dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+      const dur = 1300, start = performance.now();
+      const fmt = (v) => dec ? v.toFixed(dec).replace('.', ',') : Math.round(v).toLocaleString('es-ES');
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * e);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    setTimeout(() => {
+      const animEls = root.querySelectorAll('[data-bar],[data-count]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((ents) => {
+          ents.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            if (el.hasAttribute('data-bar')) el.style.width = el.getAttribute('data-bar') + '%';
+            else countUp(el);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.25 });
+        animEls.forEach((n) => io.observe(n));
+      } else {
+        animEls.forEach((n) => { if (n.hasAttribute('data-bar')) n.style.width = n.getAttribute('data-bar') + '%'; else countUp(n); });
+      }
+    }, 120);
+
+    // Video facade — click to load YouTube
+    const v = root.getElementById('meliaVideo');
+    if (v) {
+      const id = this.props.videoId || 'Sm1qWLdaQJU';
+      v.setAttribute('data-yt', id);
+      const poster = root.getElementById('meliaPoster');
+      if (poster) poster.src = 'https://img.youtube.com/vi/' + id + '/maxresdefault.jpg';
+      const load = () => {
+        if (v.querySelector('iframe')) return;
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; border:0; z-index:4;';
+        v.appendChild(f);
+      };
+      v.addEventListener('click', load);
+      v.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
+    }
+  }
+}
+</script>
+</body>
+</html>
